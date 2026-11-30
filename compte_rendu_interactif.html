@@ -136,7 +136,7 @@
       <div class="grid">
         <div class="card"><h3>Le jeu</h3><p>Faire avancer les robots sur un plateau avec des murs, des trous, des tapis roulants et des drapeaux à atteindre dans l’ordre.</p></div>
         <div class="card"><h3>Nos choix</h3><p>Présenter et justifier les stratégies retenues : deux modèles de perceptron et deux oracles principaux, BFS et pattern.</p></div>
-        <div class="card"><h3>Les fichiers</h3><p><code>main.py</code> contient le jeu et ses contrôleurs. <code>entrainement.py</code> entraîne P1 hors ligne. Le dashboard a été réalisé par Soraya et Houda ensemble.</p></div>
+        <div class="card"><h3>Les fichiers</h3><p><code>main.py</code> contient le jeu et ses robots. <code>entrainement.py</code> entraîne P1 hors ligne. Le dashboard a été réalisé par Soraya et Houda ensemble.</p></div>
       </div>
     </section>
 
@@ -146,9 +146,9 @@
       <ol class="steps">
         <li><b>Le plateau :</b> grille de 12 colonnes sur 9 lignes, avec des murs, des trous, des tapis et trois drapeaux.</li>
         <li><b>Le but :</b> atteindre le drapeau 1, puis le 2, puis le 3. Un robot ne peut pas valider un drapeau dans le désordre.</li>
-        <li><b>Les actions :</b> <code>AVANCER</code>, <code>PIVOTER GAUCHE</code> et <code>PIVOTER DROITE</code>. Les contrôleurs choisissent des cartes d’action; les programmes sont exécutés carte par carte.</li>
+        <li><b>Les actions :</b> <code>AVANCER</code>, <code>PIVOTER GAUCHE</code> et <code>PIVOTER DROITE</code>. Les robots choisissent des cartes d’action; les programmes sont exécutés carte par carte.</li>
         <li><b>Les obstacles :</b> un déplacement bloqué par un mur ou le bord n’avance pas. Une chute ramène le robot à son point de départ et compte comme une chute.</li>
-        <li><b>Les tapis roulants :</b> ils déplacent automatiquement le robot après son action. Un tapis peut aussi le faire tourner lorsqu’il enchaîne avec un tapis de direction différente.</li>
+        <li><b>Les tapis roulants :</b> ils déplacent automatiquement le robot après son action.</li>
         <li><b>Les robots ensemble :</b> le jeu empêche deux robots d’occuper la même case. Si plusieurs cartes visent une case, le code départage les robots selon leur score et leur priorité.</li>
         <li><b>La collecte de choix :</b> le mode P2 permet de jouer au clavier pour enregistrer des situations et des actions. Les touches Z/Q/D (ou flèches) commandent le robot; R recommence l’épisode.</li>
         <li><b>Le bonus aimant :</b> nous avons ajouté au jeu un aimant utilisable une fois par robot. Il permet d’attirer un robot aligné situé à deux cases, si le déplacement est valide.</li>
@@ -157,7 +157,7 @@
 
     <section id="ia" class="panel">
       <h2>Pourquoi deux perceptrons et deux oracles ?</h2>
-      <div class="callout"><b>Précision importante :</b> P1 et P2 sont deux approches de contrôleur, mais chacune utilise trois perceptrons binaires, un pour chaque action. Ce ne sont donc pas seulement deux neurones au total.</div>
+      <div class="callout"><b>Précision importante :</b> P1 et P2 sont deux méthodes de décision pour les robots, mais chacune utilise trois perceptrons binaires, un pour chaque action. Ce ne sont donc pas seulement deux neurones au total.</div>
       <div class="grid" style="margin-top:14px">
         <article class="card">
           <h3 class="pink">P1 — apprendre par simulation</h3>
@@ -178,11 +178,10 @@
         </article>
         <article class="card">
           <h3 class="yellow">Oracle pattern — suivre un trajet généré</h3>
-          <p>Le programme simule des transitions et construit à rebours un trajet valide entre le départ de R4 et les drapeaux. Le trajet est sauvegardé et réutilisé. Si l’état courant n’est pas connu dans le pattern, le contrôleur se rabat sur le BFS.</p>
+          <p>Le programme simule des transitions et construit à rebours un trajet valide entre le départ de R4 et les drapeaux. Le trajet est sauvegardé et réutilisé. Si l’état courant n’est pas connu dans le pattern, le robot utilise le BFS.</p>
           <p><b>Rôle dans le projet :</b> comparer un trajet mémorisé et pré-calculé à une recherche BFS effectuée à partir de la situation présente.</p>
         </article>
       </div>
-      <p class="small">Le code contient aussi un contrôleur nommé <code>oracle_trivial</code> (présenté comme « Oracle carte ») et le dashboard inclut des comparaisons supplémentaires, dont le hasard. Les deux oracles principaux expliqués ici sont BFS et pattern.</p>
     </section>
 
     <section id="methode" class="panel">
@@ -202,9 +201,9 @@
       <p>Les fonctions ci-dessous sont regroupées par personne pour faciliter la présentation du code. Cliquez sur un nom pour lire le rôle de la fonction.</p>
       <div class="grid">
         <div class="card"><h3 class="pink">Houda</h3><p>Plateau et règles de déplacement, annonces et progression des drapeaux, terrain de l’interface, BFS et génération des patterns, apprentissage P1, préparation des données et capteurs P2, simulation de l’entraînement.</p></div>
-        <div class="card"><h3 class="blue">Soraya</h3><p>Robot principal et exécution des actions, affichage des robots et informations, choix des contrôleurs/oracles, P1 en jeu, une partie de la collecte et l’entraînement P2, robot et perceptron du simulateur hors ligne.</p></div>
+        <div class="card"><h3 class="blue">Soraya</h3><p>Robot principal et exécution des actions, affichage des robots et informations, choix des stratégies/oracles, P1 en jeu, une partie de la collecte et l’entraînement P2, robot et perceptron du simulateur hors ligne.</p></div>
       </div>
-      <p class="callout"><b>À préciser :</b> cette répartition des fonctions est partielle et ne reflète pas exactement le travail réalisé. Houda et Soraya ont travaillé ensemble tout au long du projet, parfois en appel et parfois au même endroit; les fonctions ont aussi été discutées et réalisées en collaboration.</p>
+      <p class="callout"><b>À préciser :</b> cette répartition des fonctions est partielle et ne reflète pas exactement le travail réalisé. Nous avons travaillé ensemble tout au long du projet, parfois en appel et parfois au même endroit; les fonctions ont aussi été discutées et réalisées en collaboration.</p>
       <p class="small"><b>Dashboard :</b> réalisé par Soraya et Houda ensemble. Ses fonctions ne sont pas détaillées ici.</p>
       <div class="controls">
         <input id="function-search" type="search" placeholder="Rechercher une fonction, un fichier ou un rôle…">
@@ -302,14 +301,14 @@
       ["Houda","entrainement.py","Simulation","simuler_une_partie","Joue une partie simulée et renvoie réussite, actions, situations et chutes."],
 
       ["Soraya","main.py","Robot","Robot (classe)","Représente un robot jouable, son état, ses capteurs et ses animations."],
-      ["Soraya","main.py","Robot","Robot.__init__","Initialise position, orientation, contrôleur, cartes et statistiques du robot."],
+      ["Soraya","main.py","Robot","Robot.__init__","Initialise position, orientation, stratégie, cartes et statistiques du robot."],
       ["Soraya","main.py","Robot","Robot.afficher_badge","Affiche un message coloré près du robot."],
       ["Soraya","main.py","Robot","Robot.mettre_a_jour_animation","Actualise le déplacement, la rotation et les badges animés."],
       ["Soraya","main.py","Robot","Robot.obtenir_case_devant","Calcule la case située devant le robot."],
       ["Soraya","main.py","Robot","Robot.obtenir_direction_gauche","Renvoie l’orientation à gauche du robot."],
       ["Soraya","main.py","Robot","Robot.obtenir_direction_droite","Renvoie l’orientation à droite du robot."],
       ["Soraya","main.py","Robot","Robot.obtenir_direction_opposee","Renvoie l’orientation opposée."],
-      ["Soraya","main.py","Robot","Robot.lire_capteurs","Construit les valeurs capteurs utilisées par les contrôleurs."],
+      ["Soraya","main.py","Robot","Robot.lire_capteurs","Construit les valeurs capteurs utilisées par les stratégies."],
       ["Soraya","main.py","Robot","lire_dangers (interne)","Calcule les informations de danger pour une direction examinée."],
       ["Soraya","main.py","Robot","Robot.atteindre_drapeau","Met à jour la progression quand le robot atteint le prochain drapeau."],
       ["Soraya","main.py","Robot","Robot.se_deplacer","Exécute une action et met à jour position, orientation ou chute."],
@@ -325,15 +324,15 @@
       ["Soraya","main.py","Interface — robots et HUD","lancer_banniere","Définit le texte, la couleur et la durée d’une bannière."],
       ["Soraya","main.py","Interface — robots et HUD","dessiner_banniere","Affiche la bannière active."],
       ["Soraya","main.py","Interface — robots et HUD","dessiner_statut_drapeaux","Affiche l’état des drapeaux dans le panneau d’informations."],
-      ["Soraya","main.py","Interface — robots et HUD","dessiner_infos","Dessine les informations de jeu et l’état des contrôleurs."],
+      ["Soraya","main.py","Interface — robots et HUD","dessiner_infos","Dessine les informations de jeu et l’état des robots."],
       ["Soraya","main.py","Interface — robots et HUD","marquer_carte_en_cours","Met en évidence la carte actuellement exécutée."],
       ["Soraya","main.py","Planification","copier_robot","Crée une copie d’état pour simuler des décisions sans toucher au robot réel."],
-      ["Soraya","main.py","Planification","choisir_action_robot","Choisit l’action du contrôleur associé au robot."],
+      ["Soraya","main.py","Planification","choisir_action_robot","Choisit l’action selon la stratégie associée au robot."],
       ["Soraya","main.py","Planification","score_action_pour_carte","Évalue une action disponible pour sélectionner des cartes."],
       ["Soraya","main.py","Planification","piocher_et_planifier","Pioche les cartes et construit le programme du robot."],
       ["Soraya","main.py","Planification","explorer_programmes (interne)","Explore les programmes possibles afin de choisir une séquence de cartes."],
       ["Soraya","main.py","Oracle BFS","action_oracle_bfs","Convertit la direction du BFS en avancer ou pivoter."],
-      ["Soraya","main.py","Oracle baseline","action_oracle_trivial","Utilise l’action la mieux notée par le perceptron comme contrôleur de référence."],
+      ["Soraya","main.py","Oracle baseline","action_oracle_trivial","Utilise l’action la mieux notée par le perceptron comme stratégie de référence."],
       ["Soraya","main.py","Oracle pattern","action_oracle_pattern","Suit l’action suivante mémorisée et utilise le BFS si l’état est absent."],
       ["Soraya","main.py","P1","decider","Compare les scores P1 des trois actions et renvoie la meilleure."],
       ["Soraya","main.py","P1","charger_poids_p1","Charge et valide les poids P1 sauvegardés."],
