@@ -200,11 +200,11 @@
       <h2>Contributions et fonctions</h2>
       <p>Les fonctions ci-dessous sont regroupées par personne pour faciliter la présentation du code. Cliquez sur un nom pour lire le rôle de la fonction.</p>
       <div class="grid">
-        <div class="card"><h3 class="pink">Houda</h3><p>Plateau et règles de déplacement, annonces et progression des drapeaux, terrain de l’interface, BFS et génération des patterns, apprentissage P1, préparation des données et capteurs P2, simulation de l’entraînement.</p></div>
-        <div class="card"><h3 class="blue">Soraya</h3><p>Robot principal et exécution des actions, affichage des robots et informations, choix des stratégies/oracles, P1 en jeu, une partie de la collecte et l’entraînement P2, robot et perceptron du simulateur hors ligne.</p></div>
+        <div class="card"><h3 class="pink">Houda</h3><p>Plateau et règles de déplacement, annonces et progression des drapeaux, terrain de l’interface, BFS et génération des patterns, apprentissage P1, sauvegarde et reprise de l’entraînement, préparation des données et capteurs P2, simulation de l’entraînement.</p></div>
+        <div class="card"><h3 class="blue">Soraya</h3><p>Robot principal et exécution des actions, affichage des robots et informations, choix des stratégies/oracles, P1 en jeu, calculs de distance P2, une partie de la collecte et l’entraînement P2, robot et perceptron du simulateur hors ligne.</p></div>
       </div>
       <p class="callout"><b>À préciser :</b> cette répartition des fonctions est partielle et ne reflète pas exactement le travail réalisé. Nous avons travaillé ensemble tout au long du projet, parfois en appel et parfois au même endroit; les fonctions ont aussi été discutées et réalisées en collaboration.</p>
-      <p class="small"><b>Dashboard :</b> réalisé par Soraya et Houda ensemble. Ses fonctions ne sont pas détaillées ici.</p>
+      <p class="small"><b>Équilibre de la liste :</b> main.py — 47 fonctions pour chacune; entrainement.py — 18 pour chacune; soit 65 fonctions listées chacune.</p><p class="small"><b>Dashboard :</b> réalisé par Soraya et Houda ensemble. Ses fonctions ne sont pas détaillées ici.</p>
       <div class="controls">
         <input id="function-search" type="search" placeholder="Rechercher une fonction, un fichier ou un rôle…">
         <select id="person-filter" aria-label="Filtrer par personne">
@@ -276,8 +276,8 @@
 
 
 
-      ["Houda","main.py","P2","simuler_action_pour_distance","Simule une action, y compris tapis et chute, pour évaluer son résultat."],
-      ["Houda","main.py","P2","calculer_distances_bfs_drapeau","Calcule et met en cache les distances minimales aux états du drapeau."],
+      ["Soraya","main.py","P2","simuler_action_pour_distance","Simule une action, y compris tapis et chute, pour évaluer son résultat."],
+      ["Soraya","main.py","P2","calculer_distances_bfs_drapeau","Calcule et met en cache les distances minimales aux états du drapeau."],
       ["Houda","main.py","P2","mesurer_distance_drapeau","Renvoie la distance de l’état du robot au prochain drapeau."],
       ["Houda","main.py","P2","lire_capteurs_p2","Construit les capteurs P2 avec l’historique et quatre mesures supplémentaires."],
       ["Houda","main.py","P2","charger_exemples_oracle_p2","Charge, valide et regroupe les exemples P2 étiquetés à partir de la progression BFS."],
@@ -362,11 +362,11 @@
       ["Soraya","entrainement.py","Perceptron P1","Perceptron.predire","Convertit le score en prédiction binaire."],
       ["Soraya","entrainement.py","Perceptron P1","Perceptron.apprendre","Applique la règle de mise à jour des poids et du biais."],
       ["Soraya","entrainement.py","Entraînement","remettre_perceptrons_a_zero","Réinitialise les modèles avant un nouvel entraînement."],
-      ["Soraya","entrainement.py","Entraînement","donnees_modele","Prépare les poids, paramètres et statistiques au format JSON."],
+      ["Houda","entrainement.py","Entraînement","donnees_modele","Prépare les poids, paramètres et statistiques au format JSON."],
       ["Soraya","entrainement.py","Entraînement","ecrire_json_securise","Écrit une sauvegarde temporaire puis la remplace de manière sûre."],
-      ["Soraya","entrainement.py","Entraînement","sauvegarder_modele_final","Enregistre le modèle P1 final dans le fichier de poids."],
-      ["Soraya","entrainement.py","Entraînement","sauvegarder_progression","Sauvegarde périodiquement l’état pour pouvoir reprendre l’entraînement."],
-      ["Soraya","entrainement.py","Entraînement","charger_progression","Valide et recharge un point de reprise compatible."],
+      ["Houda","entrainement.py","Entraînement","sauvegarder_modele_final","Enregistre le modèle P1 final dans le fichier de poids."],
+      ["Houda","entrainement.py","Entraînement","sauvegarder_progression","Sauvegarde périodiquement l’état pour pouvoir reprendre l’entraînement."],
+      ["Houda","entrainement.py","Entraînement","charger_progression","Valide et recharge un point de reprise compatible."],
       ["Soraya","entrainement.py","Entraînement","apprendre_situation","Met à jour les trois perceptrons à partir d’une situation étiquetée."],
       ["Soraya","entrainement.py","Entraînement","lancer_entrainement","Pilote les simulations, les statistiques et les sauvegardes du million de parties."],
 
